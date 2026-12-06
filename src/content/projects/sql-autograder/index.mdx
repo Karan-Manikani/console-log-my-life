@@ -1,0 +1,179 @@
+---
+title: "SQL Autograder"
+description: "An LLM-powered platform that grades SQL queries so instructors don't have to."
+date: "Jan 2025"
+demoURL: ""
+repoURL: "https://github.com/Karan-Manikani/SQL-autograder-backend"
+---
+
+![SQL Autograder](/sql-autograder-banner.png)
+
+SQL Autograder is a web-based application that automatically grades SQL queries and gives students instant feedback on their answers. It was built to solve a fairly simple problem: grading hundreds of SQL queries by hand is nobody's idea of a good time.
+
+It's primarily built with React, Node.js, Express, MongoDB and SQLite, with fine-tuned CodeLlama models generating SQL queries and Ollama's Llama 3 handling question generation and feedback.
+
+What started as a research project ended up being published in the International Journal of Artificial Intelligence in Education (IJAIED).
+
+## Deployment
+
+The web application is hosted on Vercel, while the LLM runs on Google Cloud Platform.
+
+## Features
+
+- ✅ Automatic SQL query grading
+- ✅ AI-generated quiz questions
+- ✅ Instant feedback on incorrect answers
+- ✅ Fine-tuned LLMs for text-to-SQL generation
+- ✅ Execution-based grading (not just string matching)
+- ✅ Support for different but equivalent SQL queries
+- ✅ Excel (.xlsx) and SQLite database uploads
+- ✅ Automatic database schema extraction
+- ✅ Automatic primary and foreign key detection
+- ✅ Customizable quizzes
+- ✅ Easy, medium and hard questions
+- ✅ Timed quizzes with automatic submission
+- ✅ Unique quiz room IDs
+- ✅ JWT-based instructor authentication
+- ✅ Student performance tracking
+- ✅ Detailed quiz results
+- ✅ Side-by-side SQL query comparison
+
+And yes, your query can still be correct even if it looks nothing like the model's answer. There's more than one way to write a JOIN.
+
+## Performance
+
+We tested the application with 88 university students who had previously taken a database management course. Their submissions were graded by both the autograder and an instructor to see how well the system held up.
+
+Here are the numbers:
+
+| Metric                           | Result |
+| :------------------------------- | :----- |
+| Average grading accuracy         | 96.77% |
+| Easy query grading accuracy      | 100%   |
+| Medium query grading accuracy    | 100%   |
+| Difficult query grading accuracy | 90%    |
+| Grading speed improvement        | 180x   |
+| Students who found it useful     | 97%    |
+| Student satisfaction             | 86%    |
+| Student recommendation rate      | 93%    |
+
+Not perfect, but pretty close.
+
+## Fast
+
+Grading a set of 10 SQL questions takes approximately:
+
+- **Instructor:** 15 minutes
+- **SQL Autograder:** 5 seconds
+
+That's 180x faster, and considerably less coffee.
+
+## Under the Hood
+
+We fine-tuned four large language models on the Spider text-to-SQL dataset using Parameter-Efficient Fine-Tuning (PEFT) and Low-Rank Adaptation (LoRA).
+
+The models we experimented with were:
+
+- Llama 3B
+- Llama 7B
+- CodeLlama 7B
+- CodeLlama 13B
+
+CodeLlama 13B came out on top, correctly answering 9 out of 10 questions on a custom evaluation dataset.
+
+We also use Ollama's Llama 3 to generate quiz questions and explain mistakes in student submissions.
+
+## Architecture
+
+<img src="/sql-autograder-architecture.svg" alt="SQL Autograder Architecture" class="block dark:hidden" />
+<img
+  src="/sql-autograder-architecture-dark.svg"
+  alt="SQL Autograder Architecture"
+  class="hidden dark:block"
+/>
+
+The entire grading process is broken down into four modules:
+
+- **Prompt Generation** - Takes the database schema, key relationships and question, and puts together a prompt for the model.
+- **LLM** - Generates a reference SQL query based on the prompt.
+- **Query Evaluator** - Executes both the student's query and the model's query, then compares their results.
+- **Feedback Module** - Explains what went wrong and how the student can fix it.
+
+Rather than comparing SQL queries character by character, we compare what they actually return. Different syntax, aliases and column ordering shouldn't cost students marks when the results are equivalent.
+
+## Feedback That Actually Helps
+
+Getting a red cross next to your answer isn't particularly helpful if you don't know what went wrong.
+
+For every incorrect answer, the autograder provides:
+
+- **Issue** - What went wrong with your query.
+- **Correct approach** - How you could have solved it.
+- **Tip** - Something useful to remember next time.
+- **Areas for improvement** - SQL concepts worth revisiting.
+- **Next steps** - Suggestions on what to practice.
+
+The feedback model is only called when an answer is incorrect. No point spending tokens telling someone they got it right.
+
+## Tech Stack
+
+| Technology            | Purpose                          |
+| :-------------------- | :------------------------------- |
+| React                 | Frontend                         |
+| Node.js               | Backend runtime                  |
+| Express.js            | Backend framework                |
+| MongoDB               | Application database             |
+| SQLite                | SQL query execution              |
+| JSON Web Tokens       | Authentication                   |
+| CodeLlama 13B         | SQL query generation             |
+| Ollama / Llama 3      | Question generation and feedback |
+| PEFT / LoRA           | Model fine-tuning                |
+| Spider Dataset        | Model training                   |
+| Vercel                | Frontend deployment              |
+| Google Cloud Platform | LLM hosting                      |
+
+Yes, a SQL autograder uses MongoDB as its application database. The irony is not lost on us.
+
+## How It Works
+
+### Instructors
+
+1. Log in to the instructor dashboard.
+2. Create a new quiz.
+3. Upload an Excel file or SQLite database.
+4. Review and configure primary and foreign key relationships.
+5. Write your own questions or let the LLM generate them.
+6. Set the marks and quiz duration.
+7. Create and open the quiz.
+8. Share the unique room ID with your students.
+9. Sit back and let the autograder handle the grading.
+
+Results are available through the dashboard, along with individual submissions and side-by-side comparisons of student and model queries.
+
+### Students
+
+1. Enter the six-character quiz room ID.
+2. Enter your name and student ID.
+3. Take a look at the provided database schema.
+4. Write your SQL queries.
+5. Submit the quiz before the timer runs out.
+6. Get your results and feedback immediately.
+
+Forgot to hit submit? The timer takes care of that for you.
+
+## Research Publication
+
+For those interested in the research behind the application, including the model fine-tuning process, dataset comparisons, evaluation methodology and experimental results, we wrote a paper about it.
+
+**SQL Autograder: Web-based LLM-powered Autograder for Assessment of SQL Queries**
+
+Published in the International Journal of Artificial Intelligence in Education (IJAIED), 2025.
+
+### Authors
+
+- Karan Manikani
+- Radhika Chapaneri
+- Dharmik Shetty
+- Divyata Shah
+
+[Read the research paper](https://doi.org/10.1007/s40593-025-00460-2)
